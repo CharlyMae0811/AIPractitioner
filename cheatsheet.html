@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS AI Practitioner (AIF-C01) Cheatsheet</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@page { size: A4; margin: 14mm; }
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  font-size: 10pt;
+  line-height: 1.55;
+  color: #2e2b3a;
+  background: linear-gradient(160deg, #f0e9fb 0%, #e8f0fc 30%, #fdf0f6 60%, #eee8f8 100%);
+  background-attachment: fixed;
+  padding: 32px 40px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Header */
+h1 {
+  font-size: 22pt;
+  text-align: center;
+  color: #4a3b7c;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.subtitle {
+  text-align: center;
+  font-size: 9pt;
+  color: #8b7fa3;
+  margin-bottom: 28px;
+  font-weight: 400;
+}
+
+/* Section headers — Apple glass morphism */
+h2 {
+  font-size: 12.5pt;
+  color: #3d2b6b;
+  font-weight: 700;
+  margin: 28px 0 10px;
+  padding: 10px 18px;
+  background: rgba(180, 160, 220, 0.18);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(100, 80, 160, 0.08), inset 0 1px 0 rgba(255,255,255,0.6);
+  letter-spacing: 0.2px;
+}
+
+/* Big section dividers */
+.big-header {
+  font-size: 16pt;
+  font-weight: 700;
+  text-align: center;
+  color: #4a3b7c;
+  margin: 40px 0 8px;
+  padding: 14px 20px;
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgba(100, 80, 180, 0.1), inset 0 1px 0 rgba(255,255,255,0.7);
+  letter-spacing: 0.5px;
+}
+
+/* Subcategory — distinct warm pink tag */
+h3 {
+  font-size: 8.2pt;
+  color: #a8527a;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+  margin: 16px 0 6px;
+  padding: 4px 10px;
+  background: #fbedf4;
+  border-left: 3px solid #d88aab;
+  border-radius: 0 4px 4px 0;
+  display: inline-block;
+}
+
+/* Service items */
+.item {
+  display: grid;
+  grid-template-columns: 185px 1fr;
+  gap: 8px;
+  padding: 7px 12px;
+  margin: 2px 0;
+  border-radius: 6px;
+  align-items: baseline;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+.item:nth-child(odd) { background: #f4f0fa; }
+.item:nth-child(even) { background: #fdfcff; }
+.item:hover { background: #ece4f6; box-shadow: 0 1px 4px rgba(107,127,215,0.12); }
+.item .name {
+  font-weight: 600;
+  color: #5048a0;
+  font-size: 9.5pt;
+}
+.item .desc {
+  color: #3d3650;
+  font-size: 9.5pt;
+}
+.item.new .name { color: #c24d78; }
+.item.new { border-left: 3px solid #e8a0be; }
+.item.new:hover { background: #fdf0f5; }
+.new-badge {
+  display: inline-block;
+  font-size: 7pt;
+  color: #c24d78;
+  background: #fce8f0;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-weight: 700;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+/* Concept items (single column, no grid) */
+.concept {
+  padding: 6px 12px;
+  margin: 2px 0;
+  border-radius: 6px;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+.concept:nth-child(odd) { background: #f4f0fa; }
+.concept:nth-child(even) { background: #fdfcff; }
+.concept:hover { background: #ece4f6; box-shadow: 0 1px 4px rgba(107,127,215,0.12); }
+.concept b { color: #5048a0; font-weight: 600; }
+
+/* Divider */
+.divider {
+  border: none;
+  border-top: 2px solid #e8ddf5;
+  margin: 36px 0;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  font-size: 8pt;
+  color: #9a8db0;
+  margin-top: 24px;
+}
+.footer a { color: #7b6bb5; text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+
+/* Print */
+@media print {
+  body { padding: 0; background: white; }
+  h2 { page-break-after: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #f4f0fa; backdrop-filter: none; }
+  .big-header { background: #f0ecf8; backdrop-filter: none; }
+  .item, .concept { page-break-inside: avoid; }
+  .item:hover, .concept:hover { background: inherit; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<h1>AWS AI Practitioner (AIF-C01)</h1>
+<p class="subtitle">65 Qs &middot; 90 min &middot; 700/1000 to pass &middot; AI/ML 20% &middot; GenAI 24% &middot; FM Apps 28% &middot; Responsible AI 14% &middot; Security 14%</p>
+
+<div class="big-header">AWS Services</div>
+
+<h2>1. Foundation Models &amp; GenAI Platforms</h2>
+<div class="item"><span class="name">Bedrock</span><span class="desc">Serverless platform to access FMs and build GenAI apps</span></div>
+<div class="item"><span class="name">Bedrock Guardrails</span><span class="desc">Adds safety rules, topic restrictions, and PII filtering to GenAI outputs</span></div>
+<div class="item"><span class="name">GenAI Security Scoping Matrix</span><span class="desc">AWS framework for identifying risks and controls when deploying GenAI systems</span></div>
+<div class="item"><span class="name">AWS AI Service Cards</span><span class="desc">Public docs explaining intended uses, risks, and limitations of AWS AI services</span></div>
+<div class="item new"><span class="name">Amazon Nova<span class="new-badge">NEW</span></span><span class="desc">Amazon's own FM family (Micro, Lite, Pro, Premier) via Bedrock</span></div>
+<div class="item new"><span class="name">Bedrock AgentCore<span class="new-badge">NEW</span></span><span class="desc">Infrastructure for deploying and managing autonomous AI agents at scale</span></div>
+
+<h2>2. SageMaker Platform</h2>
+<h3>Core</h3>
+<div class="item"><span class="name">SageMaker</span><span class="desc">End-to-end service for building, training, deploying, and monitoring ML models</span></div>
+<div class="item"><span class="name">SM JumpStart</span><span class="desc">Pre-configured models and solutions you can deploy quickly</span></div>
+<h3>Development &amp; Low-Code</h3>
+<div class="item"><span class="name">Studio</span><span class="desc">IDE for data scientists to run notebooks and pipelines</span></div>
+<div class="item"><span class="name">Canvas</span><span class="desc">Visual interface for business users to build ML models (no code)</span></div>
+<div class="item"><span class="name">Autopilot</span><span class="desc">Automatically trains and tunes models from structured data</span></div>
+<h3>Data Prep &amp; Pipelines</h3>
+<div class="item"><span class="name">Data Wrangler</span><span class="desc">Visual data cleaning and transformation tool</span></div>
+<div class="item"><span class="name">Feature Store</span><span class="desc">Central repository for ML features (online + offline)</span></div>
+<div class="item"><span class="name">Pipelines</span><span class="desc">Workflow automation for training and deployment</span></div>
+<div class="item"><span class="name">Model Registry</span><span class="desc">Versioned model catalogue with approval workflows</span></div>
+<h3>Governance &amp; Monitoring</h3>
+<div class="item"><span class="name">Clarify</span><span class="desc">Detects bias, explains feature importance, evaluates FMs on bias</span></div>
+<div class="item"><span class="name">Model Monitor</span><span class="desc">Monitors production models for drift and data quality issues</span></div>
+<div class="item"><span class="name">Model Dashboard</span><span class="desc">Central view of deployed models and compliance</span></div>
+<div class="item"><span class="name">Model Cards</span><span class="desc">Documents model purpose, risks, lifecycle</span></div>
+<div class="item"><span class="name">Role Manager</span><span class="desc">Helps manage IAM roles for ML workflows</span></div>
+<h3>Data Labeling &amp; Human Review</h3>
+<div class="item"><span class="name">Ground Truth</span><span class="desc">Creates labeled training datasets using humans and automation</span></div>
+<div class="item"><span class="name">Augmented AI (A2I)</span><span class="desc">Routes low-confidence predictions to humans for review</span></div>
+<h3>Inference Modes</h3>
+<div class="item"><span class="name">Batch Transform</span><span class="desc">Offline predictions on large datasets</span></div>
+<div class="item"><span class="name">Real-time Inference</span><span class="desc">Low-latency API predictions (persistent endpoint)</span></div>
+<div class="item"><span class="name">Asynchronous Inference</span><span class="desc">Long jobs up to ~1 hour (queues requests, scales to zero)</span></div>
+
+<h2>3. Pre-Built AI Services</h2>
+<div class="item"><span class="name">Rekognition</span><span class="desc">Image and video analysis for objects, faces, and moderation</span></div>
+<div class="item"><span class="name">Comprehend</span><span class="desc">Extracts sentiment, entities from text. Does NOT summarize</span></div>
+<div class="item"><span class="name">Textract</span><span class="desc">Extracts text and tables from PDFs and scans</span></div>
+<div class="item"><span class="name">Transcribe</span><span class="desc">Speech-to-text including batch and custom language models</span></div>
+<div class="item"><span class="name">Polly</span><span class="desc">Converts text into natural speech (TTS)</span></div>
+<div class="item"><span class="name">Translate</span><span class="desc">Translates text between languages</span></div>
+<div class="item"><span class="name">Lex</span><span class="desc">Builds conversational voice and text bots (same tech as Alexa)</span></div>
+<div class="item"><span class="name">Kendra</span><span class="desc">Search engine for internal document repositories (ML-ranked)</span></div>
+<div class="item"><span class="name">Q Business</span><span class="desc">GenAI assistant over company knowledge bases, summarizes content</span></div>
+<div class="item"><span class="name">Personalize</span><span class="desc">Creates product and content recommendations</span></div>
+<div class="item new"><span class="name">Forecast<span class="new-badge">NEW</span></span><span class="desc">Time-series forecasting (demand, capacity, financial)</span></div>
+<div class="item new"><span class="name">Fraud Detector<span class="new-badge">NEW</span></span><span class="desc">Detects online fraud using ML + business rules</span></div>
+
+<h2>4. Data, Storage &amp; Analytics</h2>
+<div class="item"><span class="name">S3</span><span class="desc">Stores training data and model artifacts; unstructured, similarity queries</span></div>
+<div class="item"><span class="name">S3 Bucket Policies / Access Points</span><span class="desc">Control access to S3</span></div>
+<div class="item"><span class="name">DynamoDB</span><span class="desc">Key-value NoSQL database, supports vector search, low latency</span></div>
+<div class="item"><span class="name">RDS</span><span class="desc">Managed relational database (Oracle, MySQL, PostgreSQL)</span></div>
+<div class="item"><span class="name">Redshift</span><span class="desc">Analytics warehouse for big datasets (petabyte-scale, columnar)</span></div>
+<div class="item"><span class="name">DocumentDB</span><span class="desc">JSON-style document store (MongoDB compatible)</span></div>
+<div class="item"><span class="name">OpenSearch Service</span><span class="desc">Search and vector engine for RAG</span></div>
+<div class="item"><span class="name">QuickSight</span><span class="desc">Business-intelligence dashboard and visualization</span></div>
+<div class="item"><span class="name">ECR</span><span class="desc">Elastic Container Registry &mdash; stores Docker container images</span></div>
+<div class="item new"><span class="name">Aurora<span class="new-badge">NEW</span></span><span class="desc">High-performance MySQL/PostgreSQL-compatible DB with ML integration</span></div>
+<div class="item new"><span class="name">ElastiCache<span class="new-badge">NEW</span></span><span class="desc">In-memory caching (Redis/Memcached) for low-latency feature lookups</span></div>
+<div class="item new"><span class="name">Neptune<span class="new-badge">NEW</span></span><span class="desc">Graph database for relationship-heavy data (fraud, knowledge graphs)</span></div>
+<div class="item new"><span class="name">S3 Glacier<span class="new-badge">NEW</span></span><span class="desc">Low-cost archival storage for infrequently accessed data</span></div>
+<div class="item new"><span class="name">AWS Glue<span class="new-badge">NEW</span></span><span class="desc">Serverless ETL and data cataloging service</span></div>
+<div class="item new"><span class="name">Glue DataBrew<span class="new-badge">NEW</span></span><span class="desc">Visual data profiling and cleaning (250+ transforms, no code)</span></div>
+<div class="item new"><span class="name">Lake Formation<span class="new-badge">NEW</span></span><span class="desc">Build, secure, and manage data lakes on S3</span></div>
+<div class="item new"><span class="name">Amazon EMR<span class="new-badge">NEW</span></span><span class="desc">Managed big-data clusters (Spark, Hadoop) for feature engineering</span></div>
+<div class="item new"><span class="name">AWS Data Exchange<span class="new-badge">NEW</span></span><span class="desc">Marketplace for subscribing to third-party datasets</span></div>
+
+<h2>5. Compute &amp; Architecture</h2>
+<div class="item"><span class="name">EC2</span><span class="desc">Compute instances for training and inference (long-running, GPU)</span></div>
+<div class="item"><span class="name">AWS Lambda</span><span class="desc">Runs short AI glue code and pipelines (quick, serverless)</span></div>
+<div class="item"><span class="name">AWS Transit Gateway</span><span class="desc">Connects multiple VPCs</span></div>
+<div class="item"><span class="name">Gateway Endpoints</span><span class="desc">Private access to AWS services (S3/DynamoDB without internet)</span></div>
+<div class="item"><span class="name">VPC Flow Logs</span><span class="desc">Capture network traffic metadata</span></div>
+<div class="item new"><span class="name">Amazon VPC<span class="new-badge">NEW</span></span><span class="desc">Isolated virtual network for AWS resources (subnets, security groups)</span></div>
+<div class="item new"><span class="name">CloudFront<span class="new-badge">NEW</span></span><span class="desc">CDN for low-latency API/content delivery at edge</span></div>
+<div class="item new"><span class="name">Amazon ECS<span class="new-badge">NEW</span></span><span class="desc">Managed container orchestration (Fargate serverless option)</span></div>
+<div class="item new"><span class="name">Amazon EKS<span class="new-badge">NEW</span></span><span class="desc">Managed Kubernetes for containerized ML workloads</span></div>
+
+<h2>6. Security, Governance &amp; Compliance</h2>
+<h3>Identity &amp; Data Protection</h3>
+<div class="item"><span class="name">AWS IAM</span><span class="desc">Controls who can access resources</span></div>
+<div class="item"><span class="name">AWS KMS</span><span class="desc">Key Management Service &mdash; manages encryption keys</span></div>
+<div class="item"><span class="name">AWS Secrets Manager</span><span class="desc">Stores passwords and tokens (auto-rotation)</span></div>
+<div class="item"><span class="name">Macie</span><span class="desc">Finds PII in S3 buckets</span></div>
+<h3>Monitoring &amp; Audit</h3>
+<div class="item"><span class="name">CloudWatch</span><span class="desc">Tracks metrics, logs, and alarms (how is it behaving?)</span></div>
+<div class="item"><span class="name">AWS CloudTrail</span><span class="desc">Logs who calls AWS APIs (who did it?)</span></div>
+<div class="item"><span class="name">AWS Config</span><span class="desc">Tracks configuration changes and rules (what changed when?)</span></div>
+<h3>Security &amp; Compliance</h3>
+<div class="item"><span class="name">Inspector</span><span class="desc">Finds security flaws and exposure (security scanner)</span></div>
+<div class="item"><span class="name">AWS Trusted Advisor</span><span class="desc">Recommends cost, security, and reliability improvements</span></div>
+<div class="item"><span class="name">AWS Artifact</span><span class="desc">Download AWS audit and compliance reports</span></div>
+<div class="item new"><span class="name">AWS Audit Manager<span class="new-badge">NEW</span></span><span class="desc">Automates evidence collection for compliance audits</span></div>
+<div class="item new"><span class="name">Well-Architected Tool<span class="new-badge">NEW</span></span><span class="desc">Review workloads against AWS best practices</span></div>
+<div class="item new"><span class="name">AWS Budgets<span class="new-badge">NEW</span></span><span class="desc">Set cost thresholds and alerts for ML spending</span></div>
+<div class="item new"><span class="name">AWS Cost Explorer<span class="new-badge">NEW</span></span><span class="desc">Visualize and analyze AWS spend over time</span></div>
+
+<hr class="divider">
+
+<div class="big-header">Concepts &amp; Theory</div>
+
+<h2>A. GenAI Prompting &amp; Runtime Controls</h2>
+<h3>Prompt Strategies</h3>
+<div class="concept"><b>Zero-shot:</b> No examples given &mdash; model relies on pre-training alone</div>
+<div class="concept"><b>One-shot:</b> One example provided to guide format/style</div>
+<div class="concept"><b>Few-shot:</b> Multiple examples to demonstrate the desired pattern</div>
+<div class="concept"><b>In-context Learning:</b> Temporary memory &mdash; model uses what's in the prompt, not permanently</div>
+<div class="concept"><b>RAG:</b> Model pulls from a database at query time to ground answers</div>
+<h3>Training-Based Adaptation</h3>
+<div class="concept"><b>Fine-tuning:</b> Additional training on custom labeled data (permanent)</div>
+<div class="concept"><b>Instruction Tuning:</b> Training a model to follow commands</div>
+<div class="concept"><b>Domain Adaptation:</b> Specializing a general model for a field (law, medicine)</div>
+<div class="concept"><b>Continued Pre-training:</b> More pre-training on unlabeled domain data</div>
+<h3>Sampling &amp; Output Controls</h3>
+<div class="concept"><b>Temperature:</b> Randomness &mdash; low = deterministic, high = creative</div>
+<div class="concept"><b>Top-p (nucleus):</b> Considers smallest token group whose probability &ge; p. Adapts to uncertainty</div>
+<div class="concept"><b>Top-k:</b> Model only considers k most probable tokens</div>
+<div class="concept"><b>Context Window:</b> Max tokens the model can process (input + output)</div>
+<div class="concept"><b>Latency:</b> Response time &mdash; increases with input/output tokens</div>
+
+<h2>B. ML Task Types</h2>
+<h3>Learning Paradigms</h3>
+<div class="concept"><b>Supervised:</b> Labeled data &mdash; model learns input &rarr; output mapping</div>
+<div class="concept"><b>Unsupervised:</b> No labels &mdash; model finds patterns/structure in data</div>
+<div class="concept"><b>Semi-supervised:</b> Small amount of labels + large unlabeled data</div>
+<div class="concept"><b>Reinforcement Learning:</b> Agent learns by trial and reward/penalty signals</div>
+<h3>Task Types</h3>
+<div class="concept"><b>Binary Classification:</b> Yes/No (spam or not, fraud or not)</div>
+<div class="concept"><b>Multiclass Classification:</b> Multiple categories (cat, dog, bird)</div>
+<div class="concept"><b>Image Classification:</b> Assign labels to images</div>
+<div class="concept"><b>Regression:</b> Predict a continuous number (price, temperature)</div>
+<div class="concept"><b>Clustering:</b> Group similar items without labels</div>
+<div class="concept"><b>Anomaly Detection:</b> Find unusual data points (outliers)</div>
+<div class="concept"><b>Forecasting:</b> Predict future values from time-series data</div>
+<h3>Quick Rule</h3>
+<div class="concept"><b>Classification</b> = choose a bucket &nbsp;|&nbsp; <b>Regression</b> = guess a number &nbsp;|&nbsp; <b>Clustering</b> = let the data sort itself</div>
+
+<h2>C. Evaluation Metrics</h2>
+<h3>Classification</h3>
+<div class="concept"><b>Accuracy:</b> % correct predictions overall</div>
+<div class="concept"><b>Precision:</b> Of predicted positives, how many were right</div>
+<div class="concept"><b>Recall:</b> Of actual positives, how many found</div>
+<div class="concept"><b>F1:</b> Balance of precision and recall (harmonic mean)</div>
+<h3>Regression</h3>
+<div class="concept"><b>MAE:</b> Average absolute error</div>
+<div class="concept"><b>MAPE:</b> Average percentage error</div>
+<h3>NLP / GenAI</h3>
+<div class="concept"><b>ROUGE:</b> Overlap between generated and reference summaries</div>
+<div class="concept"><b>BLEU:</b> Translation quality via n-gram overlap</div>
+<div class="concept"><b>Perplexity:</b> How surprised a language model is by the text (lower = better)</div>
+<div class="concept"><b>BERTScore:</b> Semantic similarity using embeddings</div>
+
+<h2>D. Training &amp; Model Behaviour</h2>
+<h3>Fit Problems</h3>
+<div class="concept"><b>Overfitting:</b> Low bias, high variance &mdash; memorizes training data, fails on new data</div>
+<div class="concept"><b>Underfitting:</b> High bias, low variance &mdash; too simple, misses patterns</div>
+<h3>Responsible AI</h3>
+<div class="concept"><b>Bias:</b> Systematic errors favoring certain groups</div>
+<div class="concept"><b>Fairness:</b> Equal treatment across demographics</div>
+<div class="concept"><b>Explainability:</b> Understand why a model made a decision</div>
+<div class="concept"><b>Human-in-the-loop:</b> Humans review/correct model outputs</div>
+<div class="concept"><b>Hallucinations:</b> Model generates plausible but factually incorrect content</div>
+<h3>ML Pipeline</h3>
+<div class="concept"><b>Pipeline:</b> Data &rarr; Features &rarr; Training &rarr; Evaluation &rarr; Deployment</div>
+<div class="concept"><b>Data Collection:</b> Gathering training data (quality &gt; quantity)</div>
+<div class="concept"><b>Feature Engineering:</b> Creating useful inputs from raw data</div>
+<div class="concept"><b>Hyperparameter Tuning:</b> Searching for optimal training settings</div>
+<div class="concept"><b>Model Evaluation:</b> Measuring quality on held-out test set</div>
+<div class="concept"><b>Model Monitoring:</b> Watching for drift in production</div>
+
+<p class="footer">Items marked <span class="new-badge">NEW</span> are from the official in-scope list but missing from original notes &middot; <a href="https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-in-scope-services.html">Source</a></p>
+
+</body>
+</html>
